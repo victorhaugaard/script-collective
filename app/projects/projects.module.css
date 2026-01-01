@@ -207,6 +207,18 @@
   transform-origin: top center;
 }
 
+.projectImageStatic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+}
+
+.projectCard:hover .projectImageStatic {
+  transform: scale(1.05);
+}
+
 .projectPlaceholder {
   width: 100%;
   height: 350px;

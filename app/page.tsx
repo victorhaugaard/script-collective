@@ -1,7 +1,87 @@
 'use client'
 
-import { useState, FormEvent } from 'react'
+import { useState, useEffect, useRef, FormEvent } from 'react'
 import styles from './page.module.css'
+
+// Particle component for floating background effect
+function ParticleCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    // Set canvas size
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth
+      canvas.height = window.innerHeight
+    }
+    resizeCanvas()
+    window.addEventListener('resize', resizeCanvas)
+
+    // Particle class
+    interface Particle {
+      x: number
+      y: number
+      size: number
+      speedX: number
+      speedY: number
+      opacity: number
+    }
+
+    // Create particles
+    const particles: Particle[] = []
+    const particleCount = 60
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.5,
+        speedY: (Math.random() - 0.5) * 0.5,
+        opacity: Math.random() * 0.5 + 0.1,
+      })
+    }
+
+    // Animation loop
+    let animationId: number
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      particles.forEach((particle) => {
+        // Update position
+        particle.x += particle.speedX
+        particle.y += particle.speedY
+
+        // Wrap around edges
+        if (particle.x < 0) particle.x = canvas.width
+        if (particle.x > canvas.width) particle.x = 0
+        if (particle.y < 0) particle.y = canvas.height
+        if (particle.y > canvas.height) particle.y = 0
+
+        // Draw particle
+        ctx.beginPath()
+        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`
+        ctx.fill()
+      })
+
+      animationId = requestAnimationFrame(animate)
+    }
+    animate()
+
+    return () => {
+      window.removeEventListener('resize', resizeCanvas)
+      cancelAnimationFrame(animationId)
+    }
+  }, [])
+
+  return <canvas ref={canvasRef} className={styles.particleCanvas} />
+}
 
 export default function Home() {
   const [isContactOpen, setIsContactOpen] = useState(false)
@@ -45,6 +125,9 @@ export default function Home() {
 
   return (
     <div className={styles.container}>
+      {/* Particle Background */}
+      <ParticleCanvas />
+
       {/* Header */}
       <header className={styles.header}>
         <div className={styles.logo}>
@@ -75,7 +158,7 @@ export default function Home() {
           >
             <span>Get Access to Projects</span>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
         </div>
@@ -95,7 +178,7 @@ export default function Home() {
               onClick={() => setIsContactOpen(false)}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </button>
             <h2 className={styles.modalTitle}>About Script Collective</h2>
@@ -124,6 +207,12 @@ export default function Home() {
                   hello@scriptcollective.com
                 </a>
               </div>
+              <div className={styles.contactItem}>
+                <span className={styles.contactLabel}>Phone</span>
+                <a href="tel:+46760182728" className={styles.contactValue}>
+                  +46 76 018 27 28
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -146,10 +235,10 @@ export default function Home() {
               }}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </button>
-            
+
             {isSubmitted ? (
               <div className={styles.successMessage}>
                 <h2 className={styles.modalTitle}>Request Received!</h2>

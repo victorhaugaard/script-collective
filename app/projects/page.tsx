@@ -36,10 +36,10 @@ export default function ProjectsPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     // Simple password check - you can change this password
     const ACCESS_PASSWORD = 'sc2025'
-    
+
     if (password === ACCESS_PASSWORD) {
       sessionStorage.setItem('sc_authenticated', 'true')
       setIsAuthenticated(true)
@@ -78,7 +78,7 @@ export default function ProjectsPage() {
               Access Projects
             </button>
           </form>
-          <button 
+          <button
             onClick={() => router.push('/')}
             className={styles.backButton}
           >
@@ -236,6 +236,41 @@ export default function ProjectsPage() {
                     className={styles.projectLink}
                   >
                     Request Demo →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Amelia - AI Wedding Planner Project */}
+            <div className={styles.projectCard}>
+              <div className={styles.projectImage}>
+                <img
+                  src="/AIweddingplan.png"
+                  alt="Amelia - The AI Wedding Planner"
+                  className={styles.projectImageStatic}
+                />
+              </div>
+              <div className={styles.projectInfo}>
+                <h3 className={styles.projectTitle}>Amelia - The AI Wedding Planner</h3>
+                <p className={styles.projectDescription}>
+                  An intelligent AI-powered wedding planning assistant that helps couples create their
+                  perfect day. Features smart budgeting, vendor management, guest list organization,
+                  and personalized recommendations tailored to your unique wedding vision.
+                </p>
+                <div className={styles.projectTags}>
+                  <span className={styles.tag}>React Native</span>
+                  <span className={styles.tag}>AI</span>
+                  <span className={styles.tag}>Wedding Tech</span>
+                  <span className={styles.tag}>Mobile App</span>
+                </div>
+                <div className={styles.projectLinks}>
+                  <a
+                    href="https://www.aiweddingplan.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.projectLink}
+                  >
+                    Visit Site →
                   </a>
                 </div>
               </div>
