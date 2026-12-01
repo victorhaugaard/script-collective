@@ -35,9 +35,24 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 1;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
   mix-blend-mode: overlay;
+  animation: grain 0.9s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { background-position: 0 0; }
+  17% { background-position: -37px 23px; }
+  33% { background-position: 51px -61px; }
+  50% { background-position: -83px -17px; }
+  67% { background-position: 29px 71px; }
+  83% { background-position: -59px 47px; }
+  100% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
 }
 
 /* Empty media slot: shown until real photos/films are added */
@@ -148,16 +163,7 @@
   max-width: var(--max);
   width: 100%;
   margin: 0 auto;
-  padding: 120px var(--gutter) clamp(40px, 6vw, 72px);
-}
-
-.heroKicker {
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--on-navy-2);
-  margin-bottom: 20px;
+  padding: 120px var(--gutter) clamp(56px, 8vw, 104px);
 }
 
 .heroTitle {
@@ -182,23 +188,6 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 32px;
-}
-
-.heroBar {
-  max-width: var(--max);
-  width: 100%;
-  margin: 0 auto;
-  padding: 18px var(--gutter);
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  border-top: 1px solid var(--on-navy-line);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--on-navy-2);
 }
 
 /* ── What we do (index) ─────────────────────────────────── */
@@ -657,5 +646,4 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
 @media (max-width: 480px) {
   .includedGrid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
-  .heroBar span { display: none; }
 }

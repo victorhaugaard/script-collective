@@ -55,7 +55,6 @@ export default function Home() {
           <div className={styles.grain} aria-hidden="true" />
 
           <div className={styles.heroInner}>
-            <p className={styles.heroKicker}>Script Collective · Est. 2025 · Göteborg</p>
             <h1 className={styles.heroTitle}>
               Creative
               <br />
@@ -74,10 +73,6 @@ export default function Home() {
             </div>
           </div>
 
-          <div className={styles.heroBar}>
-            <span>www.scriptcollective.com</span>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          </div>
         </section>
 
         {/* ── What we do (index) ─────────────────────────────── */}
