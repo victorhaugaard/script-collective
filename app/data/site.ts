@@ -9,7 +9,7 @@ export const contact = {
   city: 'Göteborg, Sweden',
   orgNr: '559547-2647',
   // Formspree endpoint already used by the previous site.
-  formEndpoint: 'https://formspree.io/f/xqardddb',
+  formEndpoint: 'https://formspree.io/f/xwlodjgb',
 }
 
 // Hero background. Drop a file in /public/media and set the path here.
