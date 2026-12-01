@@ -7,7 +7,7 @@ const links = [
   { href: '#services', label: 'Services' },
   { href: '#work', label: 'Work' },
   { href: '#studio', label: 'Studio' },
-  { href: '#storyset', label: 'Storyset' },
+  { href: '#storyset', label: 'storyset.io' },
 ]
 
 export default function Header() {

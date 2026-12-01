@@ -35,8 +35,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.5;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  opacity: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
 }
 
@@ -161,7 +161,7 @@
 }
 
 .heroTitle {
-  font-size: clamp(4rem, 15vw, 13.5rem);
+  font-size: clamp(3.2rem, 11vw, 9.5rem);
   font-weight: 900;
   line-height: 0.84;
   letter-spacing: -0.055em;
@@ -321,6 +321,9 @@
 }
 
 .serviceCard h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -328,7 +331,14 @@
   text-transform: uppercase;
 }
 
-.serviceCard > p:not(.tag) {
+.serviceNum {
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+.brandName { text-transform: none; }
+
+.serviceCard > p {
   color: var(--ink-muted);
   font-size: 0.95rem;
 }

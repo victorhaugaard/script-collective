@@ -1,6 +1,6 @@
 # Script Collective
 
-Website for Script Collective AB, a creative studio in Göteborg (film, photo, campaigns, testimonials, graphics and web content) and the company behind Storyset.
+Website for Script Collective AB, a creative studio in Göteborg (film, photo, campaigns, testimonials, graphics and web content) and the company behind storyset.io.
 
 ## Editing content
 

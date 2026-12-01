@@ -144,8 +144,9 @@ export default function Home() {
           <div className={styles.serviceGrid}>
             {services.map((s, i) => (
               <article key={s.id} id={s.id} className={styles.serviceCard}>
-                <p className={styles.tag}>({pad(i + 1, 3)})</p>
-                <h3>{s.title}</h3>
+                <h3>
+                  <span className={styles.serviceNum}>{pad(i + 1)}</span> {s.title}
+                </h3>
                 <p>{s.summary}</p>
                 <ul>
                   {s.points.map((p) => (
@@ -255,22 +256,23 @@ export default function Home() {
           <div className={styles.storysetCard}>
             <div>
               <p className={styles.kicker}>Software by Script Collective</p>
-              <h2 className={styles.displaySm}>We build Storyset</h2>
+              <h2 className={styles.displaySm}>
+                We build <span className={styles.brandName}>storyset.io</span>
+              </h2>
             </div>
             <div className={styles.storysetBody}>
               <p>
-                Storyset (
                 <a href="https://storyset.io" target="_blank" rel="noopener noreferrer">
                   storyset.io
-                </a>
-                ) is a product built and run by Script Collective AB. Storytelling is what we do in film and photo, and
-                Storyset is where we put it into software.
+                </a>{' '}
+                is a product built and run by Script Collective AB. Storytelling is what we do in film and photo, and
+                storyset.io is where we put it into software.
               </p>
               <p className={styles.note}>
-                <strong>Here because of a Storyset invoice or receipt?</strong> You&apos;re in the right place.
-                Script Collective AB is the company behind Storyset and appears as the seller on its invoices. For
+                <strong>Here because of a storyset.io invoice or receipt?</strong> You&apos;re in the right place.
+                Script Collective AB is the company behind storyset.io and appears as the seller on its invoices. For
                 billing questions, email{' '}
-                <a href={`mailto:${contact.email}?subject=Storyset%20invoice`}>{contact.email}</a>.
+                <a href={`mailto:${contact.email}?subject=storyset.io%20invoice`}>{contact.email}</a>.
               </p>
               <a href="https://storyset.io" target="_blank" rel="noopener noreferrer" className={styles.textLink}>
                 Visit storyset.io <Arrow />
@@ -332,7 +334,7 @@ export default function Home() {
           </div>
           <div>
             <a href="https://storyset.io" target="_blank" rel="noopener noreferrer">
-              Storyset
+              storyset.io
             </a>
             <a href="/projects">Software projects</a>
           </div>

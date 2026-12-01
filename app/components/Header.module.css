@@ -141,3 +141,6 @@
     color: var(--navy-800);
   }
 }
+
+/* storyset.io is a lowercase brand name */
+.nav a[href='#storyset'] { text-transform: none; }

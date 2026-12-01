@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://scriptcollective.com'),
   title: 'Script Collective · Creative Studio',
   description:
-    'Script Collective is a creative studio in Göteborg making brand films, campaigns, photography, testimonials, graphics and web content for companies. We also build Storyset.',
+    'Script Collective is a creative studio in Göteborg making brand films, campaigns, photography, testimonials, graphics and web content for companies. We also build storyset.io.',
   openGraph: {
     title: 'Script Collective · Creative Studio',
     description:
