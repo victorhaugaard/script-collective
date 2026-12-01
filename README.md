@@ -1,6 +1,16 @@
 # Script Collective
 
-A luxurious, minimalistic landing page for Script Collective - Building Future Software.
+Website for Script Collective AB, a creative studio in Göteborg (film, photo, campaigns, testimonials, graphics and web content) and the company behind Storyset.
+
+## Editing content
+
+All copy, services, contact details and portfolio projects live in `app/data/site.ts`.
+
+- **Add a project:** put an image or video in `public/work/` and add an entry to `projects`. Empty slots fill the grid until there are five.
+- **Hero showreel:** put a video in `public/media/` and set `hero.video` (and optionally `hero.poster`).
+- **Logos:** `public/brand/logo-2026-blue.png` and `logo-2026-white.png`.
+
+Design tokens (navy `#0A2552`/`#0F3473`, beige `#F6F1E7`/`#F3EBDD`, Poppins) match the bokforing-app theme.
 
 ## Tech Stack
 

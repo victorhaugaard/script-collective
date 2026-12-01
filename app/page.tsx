@@ -1,305 +1,344 @@
-'use client'
-
-import { useState, useEffect, useRef, FormEvent } from 'react'
+import Header from './components/Header'
+import ContactForm from './components/ContactForm'
+import {
+  contact,
+  hero,
+  services,
+  included,
+  process,
+  projects,
+  placeholderCategories,
+} from './data/site'
 import styles from './page.module.css'
 
-// Particle component for floating background effect
-function ParticleCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+const pad = (n: number, len = 2) => String(n).padStart(len, '0')
 
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
+function Arrow({ className }: { className?: string }) {
+  return (
+    <svg className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    // Set canvas size
-    const resizeCanvas = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-    }
-    resizeCanvas()
-    window.addEventListener('resize', resizeCanvas)
-
-    // Particle class
-    interface Particle {
-      x: number
-      y: number
-      size: number
-      speedX: number
-      speedY: number
-      opacity: number
-    }
-
-    // Create particles
-    const particles: Particle[] = []
-    const particleCount = 60
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 2 + 0.5,
-        speedX: (Math.random() - 0.5) * 0.5,
-        speedY: (Math.random() - 0.5) * 0.5,
-        opacity: Math.random() * 0.5 + 0.1,
-      })
-    }
-
-    // Animation loop
-    let animationId: number
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-      particles.forEach((particle) => {
-        // Update position
-        particle.x += particle.speedX
-        particle.y += particle.speedY
-
-        // Wrap around edges
-        if (particle.x < 0) particle.x = canvas.width
-        if (particle.x > canvas.width) particle.x = 0
-        if (particle.y < 0) particle.y = canvas.height
-        if (particle.y > canvas.height) particle.y = 0
-
-        // Draw particle
-        ctx.beginPath()
-        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`
-        ctx.fill()
-      })
-
-      animationId = requestAnimationFrame(animate)
-    }
-    animate()
-
-    return () => {
-      window.removeEventListener('resize', resizeCanvas)
-      cancelAnimationFrame(animationId)
-    }
-  }, [])
-
-  return <canvas ref={canvasRef} className={styles.particleCanvas} />
+function isVideo(src: string) {
+  return /\.(mp4|webm|mov)$/i.test(src)
 }
 
 export default function Home() {
-  const [isContactOpen, setIsContactOpen] = useState(false)
-  const [isAccessModalOpen, setIsAccessModalOpen] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [error, setError] = useState('')
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setError('')
-
-    const formData = new FormData(e.currentTarget)
-    const data = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      message: formData.get('message'),
-    }
-
-    try {
-      const response = await fetch('https://formspree.io/f/xqardddb', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      })
-
-      if (response.ok) {
-        setIsSubmitted(true)
-      } else {
-        setError('Something went wrong. Please try again.')
-      }
-    } catch (err) {
-      setError('Failed to submit. Please try again.')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+  // Fill the grid to five tiles (one wide row + one row of three) with empty slots.
+  const slots = Math.max(0, 5 - projects.length)
 
   return (
-    <div className={styles.container}>
-      {/* Particle Background */}
-      <ParticleCanvas />
+    <>
+      <Header />
 
-      {/* Header */}
-      <header className={styles.header}>
-        <div className={styles.logo}>
-          <img src="/logo.png" alt="Script Collective" className={styles.logoImage} />
-        </div>
-        <button
-          className={styles.contactButton}
-          onClick={() => setIsContactOpen(true)}
-        >
-          About
-        </button>
-      </header>
+      <main id="top">
+        {/* ── Hero ───────────────────────────────────────────── */}
+        <section className={styles.hero}>
+          {hero.video ? (
+            <video
+              className={styles.heroMedia}
+              src={hero.video}
+              poster={hero.poster ?? undefined}
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+          ) : hero.poster ? (
+            <img className={styles.heroMedia} src={hero.poster} alt="" />
+          ) : (
+            <div className={styles.heroPlaceholder} aria-hidden="true" />
+          )}
+          <div className={styles.heroShade} aria-hidden="true" />
+          <div className={styles.grain} aria-hidden="true" />
 
-      {/* Main Content */}
-      <main className={styles.main}>
-        <div className={styles.content}>
-          <h1 className={`${styles.title} fade-in`}>
-            Building Future Software
-          </h1>
-          <p className={`${styles.subtitle} fade-in delay-1`}>
-            Full-stack development studio crafting digital experiences
-            <br />
-            with precision and artistry
-          </p>
-          <button
-            className={`${styles.accessButton} fade-in delay-2`}
-            onClick={() => setIsAccessModalOpen(true)}
-          >
-            <span>Get Access to Projects</span>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
+          <div className={styles.heroInner}>
+            <p className={styles.heroKicker}>Script Collective · Est. 2025 · Göteborg</p>
+            <h1 className={styles.heroTitle}>
+              Creative
+              <br />
+              Studio
+            </h1>
+            <p className={styles.heroLead}>
+              Brand films, campaigns, photography and content for companies that want to be seen the way they deserve.
+            </p>
+            <div className={styles.heroActions}>
+              <a href="#contact" className={styles.btnLight}>
+                Request a quote
+              </a>
+              <a href="#work" className={styles.btnOutline}>
+                See our work
+              </a>
+            </div>
+          </div>
 
-        {/* Decorative Elements */}
-        <div className={styles.decorativeOrb1}></div>
-        <div className={styles.decorativeOrb2}></div>
-        <div className={styles.grid}></div>
+          <div className={styles.heroBar}>
+            <span>www.scriptcollective.com</span>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </div>
+        </section>
+
+        {/* ── What we do (index) ─────────────────────────────── */}
+        <section className={styles.index} aria-labelledby="what-we-do">
+          <div className={styles.indexBand}>
+            <h2 id="what-we-do" className={styles.display}>
+              What we do
+            </h2>
+          </div>
+          <ol className={styles.indexList}>
+            {services.map((s, i) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`}>
+                  <span className={styles.indexNum}>{pad(i + 1)}</span>
+                  <span className={styles.indexLabel}>{s.title}</span>
+                  <Arrow className={styles.indexArrow} />
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ── Studio intro ───────────────────────────────────── */}
+        <section id="studio" className={styles.studio}>
+          <div className={styles.studioMedia}>
+            <div className={styles.slot}>
+              <span>Studio image</span>
+            </div>
+          </div>
+          <div className={styles.studioText}>
+            <h2 className={styles.display}>
+              We are a<br />
+              creative studio
+            </h2>
+            <div className={styles.cols}>
+              <div>
+                <p className={styles.tag}>(001)</p>
+                <p>
+                  Script Collective makes films, photos and content for companies. Brand films and campaigns,
+                  testimonials and interviews, graphics, and everything your website needs to feel alive. One team
+                  from idea to final file.
+                </p>
+              </div>
+              <div>
+                <p className={styles.tag}>(002)</p>
+                <p>
+                  We started out building software, and we still do. That mix is our edge: we think about where every
+                  frame will live, on a website, in a feed or in an ad, and we deliver it ready to use there.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Services ───────────────────────────────────────── */}
+        <section id="services" className={styles.section}>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.display}>Services</h2>
+            <p className={styles.sectionLead}>
+              Pick one, or combine them. A single production day can give you a brand film, a hero loop for your
+              website and an image bank.
+            </p>
+          </div>
+          <div className={styles.serviceGrid}>
+            {services.map((s, i) => (
+              <article key={s.id} id={s.id} className={styles.serviceCard}>
+                <p className={styles.tag}>({pad(i + 1, 3)})</p>
+                <h3>{s.title}</h3>
+                <p>{s.summary}</p>
+                <ul>
+                  {s.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Selected work ──────────────────────────────────── */}
+        <section id="work" className={`${styles.section} ${styles.work}`}>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.display}>Selected work</h2>
+            <p className={styles.sectionLead}>A selection of films, photos and content we have made for companies.</p>
+          </div>
+          <div className={styles.workGrid}>
+            {projects.map((p) => {
+              const inner = (
+                <>
+                  <div className={styles.workMedia}>
+                    {p.media ? (
+                      isVideo(p.media) ? (
+                        <video src={p.media} muted loop playsInline autoPlay />
+                      ) : (
+                        <img src={p.media} alt={`${p.title} for ${p.client}`} loading="lazy" />
+                      )
+                    ) : (
+                      <div className={styles.slot} />
+                    )}
+                  </div>
+                  <div className={styles.workMeta}>
+                    <h3>{p.client}</h3>
+                    <p>
+                      {p.title} · {p.category}
+                      {p.year ? ` · ${p.year}` : ''}
+                    </p>
+                  </div>
+                </>
+              )
+              return p.href ? (
+                <a key={p.title + p.client} href={p.href} className={styles.workCard}>
+                  {inner}
+                </a>
+              ) : (
+                <div key={p.title + p.client} className={styles.workCard}>
+                  {inner}
+                </div>
+              )
+            })}
+            {Array.from({ length: slots }).map((_, i) => (
+              <div key={`slot-${i}`} className={`${styles.workCard} ${styles.workPlaceholder}`}>
+                <div className={styles.workMedia}>
+                  <div className={styles.slot}>
+                    <span>Project {pad(projects.length + i + 1)}</span>
+                  </div>
+                </div>
+                <div className={styles.workMeta}>
+                  <h3>Coming soon</h3>
+                  <p>{placeholderCategories[(projects.length + i) % placeholderCategories.length]}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Always included ────────────────────────────────── */}
+        <section className={styles.included}>
+          <div className={styles.grain} aria-hidden="true" />
+          <div className={styles.includedInner}>
+            <h2 className={styles.display}>Always included</h2>
+            <div className={styles.includedGrid}>
+              {included.map((item, i) => (
+                <div key={item.title} className={styles.includedItem}>
+                  <p className={styles.tag}>({pad(i + 1, 3)})</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Process ────────────────────────────────────────── */}
+        <section className={styles.section}>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.display}>How we work</h2>
+            <p className={styles.sectionLead}>
+              Every quote is split into clear parts, each with a maximum price. We bill the time we actually spend,
+              never more than the max without your approval.
+            </p>
+          </div>
+          <ol className={styles.steps}>
+            {process.map((step, i) => (
+              <li key={step.title}>
+                <span className={styles.stepNum}>{pad(i + 1)}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ── Storyset ───────────────────────────────────────── */}
+        <section id="storyset" className={styles.storyset}>
+          <div className={styles.storysetCard}>
+            <div>
+              <p className={styles.kicker}>Software by Script Collective</p>
+              <h2 className={styles.displaySm}>We build Storyset</h2>
+            </div>
+            <div className={styles.storysetBody}>
+              <p>
+                Storyset (
+                <a href="https://storyset.io" target="_blank" rel="noopener noreferrer">
+                  storyset.io
+                </a>
+                ) is a product built and run by Script Collective AB. Storytelling is what we do in film and photo, and
+                Storyset is where we put it into software.
+              </p>
+              <p className={styles.note}>
+                <strong>Here because of a Storyset invoice or receipt?</strong> You&apos;re in the right place.
+                Script Collective AB is the company behind Storyset and appears as the seller on its invoices. For
+                billing questions, email{' '}
+                <a href={`mailto:${contact.email}?subject=Storyset%20invoice`}>{contact.email}</a>.
+              </p>
+              <a href="https://storyset.io" target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+                Visit storyset.io <Arrow />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Contact ────────────────────────────────────────── */}
+        <section id="contact" className={styles.contact}>
+          <div className={styles.grain} aria-hidden="true" />
+          <div className={styles.contactInner}>
+            <div className={styles.contactIntro}>
+              <h2 className={styles.display}>
+                Let&apos;s make
+                <br />
+                something
+              </h2>
+              <p>
+                Tell us what you need and we&apos;ll come back with questions or a first estimate, with a max price
+                for every part.
+              </p>
+              <dl className={styles.contactList}>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd>
+                    <a href={contact.phoneHref}>{contact.phone}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Studio</dt>
+                  <dd>{contact.city}</dd>
+                </div>
+              </dl>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
       </main>
 
-      {/* About Modal */}
-      {isContactOpen && (
-        <div className={styles.modalOverlay} onClick={() => setIsContactOpen(false)}>
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <button
-              className={styles.closeButton}
-              onClick={() => setIsContactOpen(false)}
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </button>
-            <h2 className={styles.modalTitle}>About Script Collective</h2>
-            <div className={styles.aboutContent}>
-              <p className={styles.aboutText}>
-                Script Collective is a full-stack development studio building future software with precision and artistry. We craft digital experiences that combine solid technical work with thoughtful design.
-              </p>
-              <p className={styles.aboutText}>
-                Our expertise spans consultancy services and in-house projects, delivering solutions across web applications, mobile platforms, and enterprise systems. We partner with forward-thinking companies to transform ideas into digital products.
-              </p>
-              <p className={styles.aboutText}>
-                From concept to deployment, we bring together strategic thinking and modern technology to create software that makes an impact.
-              </p>
-              <p className={styles.aboutText}>
-                Got an interesting project in mind? We'd love to hear about it. Drop us a line and let's see what we can build together.
-              </p>
-            </div>
-            <div className={styles.contactInfo}>
-              <div className={styles.contactItem}>
-                <span className={styles.contactLabel}>CEO</span>
-                <span className={styles.contactValue}>Victor Haugaard</span>
-              </div>
-              <div className={styles.contactItem}>
-                <span className={styles.contactLabel}>Email</span>
-                <a href="mailto:hello@scriptcollective.com" className={styles.contactValue}>
-                  hello@scriptcollective.com
-                </a>
-              </div>
-              <div className={styles.contactItem}>
-                <span className={styles.contactLabel}>Phone</span>
-                <a href="tel:+46760182728" className={styles.contactValue}>
-                  +46 76 018 27 28
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Access Modal */}
-      {isAccessModalOpen && (
-        <div className={styles.modalOverlay} onClick={() => {
-          setIsAccessModalOpen(false)
-          setIsSubmitted(false)
-          setError('')
-        }}>
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <button
-              className={styles.closeButton}
-              onClick={() => {
-                setIsAccessModalOpen(false)
-                setIsSubmitted(false)
-                setError('')
-              }}
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </button>
-
-            {isSubmitted ? (
-              <div className={styles.successMessage}>
-                <h2 className={styles.modalTitle}>Request Received!</h2>
-                <p>Thank you for your interest. We'll review your request and get back to you soon.</p>
-              </div>
-            ) : (
-              <>
-                <h2 className={styles.modalTitle}>Request Access</h2>
-                <p className={styles.modalDescription}>
-                  Enter your details to request access to Script Collective's exclusive projects
-                </p>
-                <form className={styles.form} onSubmit={handleSubmit}>
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Full Name"
-                    className={styles.input}
-                    required
-                  />
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Email Address"
-                    className={styles.input}
-                    required
-                  />
-                  <textarea
-                    name="message"
-                    placeholder="Tell us about your interest..."
-                    className={styles.textarea}
-                    rows={4}
-                    required
-                  />
-                  {error && <p className={styles.errorMessage}>{error}</p>}
-                  <button
-                    type="submit"
-                    className={styles.submitButton}
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? 'Submitting...' : 'Submit Request'}
-                  </button>
-                </form>
-                <div className={styles.divider}>
-                  <span>or</span>
-                </div>
-                <button
-                  onClick={() => window.location.href = '/projects'}
-                  className={styles.loginButton}
-                >
-                  Already have access? Login
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Footer */}
+      {/* ── Footer ───────────────────────────────────────────── */}
       <footer className={styles.footer}>
-        <p>© 2025 Script Collective. All rights reserved.</p>
+        <img src="/brand/logo-2026-blue.png" alt="Script Collective, Creative Studio, Est. 2025" className={styles.footerLogo} />
+        <div className={styles.footerCols}>
+          <div>
+            <p>{contact.company}</p>
+            <p>Org.nr {contact.orgNr}</p>
+            <p>{contact.city}</p>
+          </div>
+          <div>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={contact.phoneHref}>{contact.phone}</a>
+          </div>
+          <div>
+            <a href="https://storyset.io" target="_blank" rel="noopener noreferrer">
+              Storyset
+            </a>
+            <a href="/projects">Software projects</a>
+          </div>
+        </div>
+        <p className={styles.copy}>© {new Date().getFullYear()} Script Collective AB</p>
       </footer>
-    </div>
+    </>
   )
 }

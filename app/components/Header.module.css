@@ -1,0 +1,143 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  color: var(--on-navy);
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solid {
+  background: rgba(246, 241, 231, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  position: relative;
+  display: block;
+  width: 150px;
+  aspect-ratio: 1400 / 447;
+  flex-shrink: 0;
+}
+
+.logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.3s ease;
+}
+
+.logoBlue { opacity: 0; }
+.solid .logoBlue { opacity: 1; }
+.solid .logoWhite { opacity: 0; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav a:not(.cta) {
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.nav a:not(.cta):hover { opacity: 1; }
+
+.cta {
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.5rem;
+  background: var(--ink-light);
+  color: var(--navy-800);
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.solid .cta {
+  background: var(--navy-800);
+  color: var(--beige-100);
+}
+
+.cta:hover { transform: translateY(-1px); opacity: 0.92; }
+
+.menuButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+}
+
+.menuButton span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, top 0.25s ease;
+}
+
+.menuButton span:first-child { top: 17px; }
+.menuButton span:last-child { top: 25px; }
+.open .menuButton span:first-child { top: 21px; transform: rotate(45deg); }
+.open .menuButton span:last-child { top: 21px; transform: rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .logo { width: 120px; }
+  .menuButton { display: block; }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    padding: 96px var(--gutter) 48px;
+    background: var(--navy-900);
+    color: var(--on-navy);
+    font-size: clamp(2rem, 9vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .open .nav {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .open { color: var(--on-navy); }
+
+  .nav .cta {
+    margin-top: 24px;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    padding: 0.9rem 1.4rem;
+    background: var(--ink-light);
+    color: var(--navy-800);
+  }
+}
