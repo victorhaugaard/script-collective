@@ -6,6 +6,11 @@
   transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
+.solid .inner {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
 .solid {
   background: rgba(246, 241, 231, 0.92);
   backdrop-filter: blur(12px);
@@ -17,11 +22,12 @@
 .inner {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 14px var(--gutter);
+  padding: clamp(20px, 2.6vw, 32px) var(--gutter) clamp(14px, 1.6vw, 20px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  transition: padding 0.3s ease;
 }
 
 .logo {
