@@ -361,8 +361,8 @@
 
 /* Editorial rhythm: wide, narrow, then three across */
 .workCard { grid-column: span 4; display: block; }
-.workCard:nth-child(6n + 1) { grid-column: span 7; }
-.workCard:nth-child(6n + 2) { grid-column: span 5; }
+.workCard:nth-child(5n + 1) { grid-column: span 7; }
+.workCard:nth-child(5n + 2) { grid-column: span 5; }
 
 .workMedia {
   aspect-ratio: 4 / 3;
@@ -371,8 +371,8 @@
   background: var(--navy-900);
 }
 
-.workCard:nth-child(6n + 1) .workMedia,
-.workCard:nth-child(6n + 2) .workMedia { aspect-ratio: auto; height: clamp(260px, 32vw, 460px); }
+.workCard:nth-child(5n + 1) .workMedia,
+.workCard:nth-child(5n + 2) .workMedia { aspect-ratio: auto; height: clamp(260px, 32vw, 460px); }
 
 .workMedia img,
 .workMedia video {
@@ -634,10 +634,10 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
   .cols { grid-template-columns: 1fr; }
   .serviceGrid { grid-template-columns: 1fr; }
   .workCard,
-  .workCard:nth-child(6n + 1),
-  .workCard:nth-child(6n + 2) { grid-column: 1 / -1; }
-  .workCard:nth-child(6n + 1) .workMedia,
-  .workCard:nth-child(6n + 2) .workMedia { height: auto; aspect-ratio: 4 / 3; }
+  .workCard:nth-child(5n + 1),
+  .workCard:nth-child(5n + 2) { grid-column: 1 / -1; }
+  .workCard:nth-child(5n + 1) .workMedia,
+  .workCard:nth-child(5n + 2) .workMedia { height: auto; aspect-ratio: 4 / 3; }
   .storysetCard { grid-template-columns: 1fr; }
   .contactInner { grid-template-columns: 1fr; }
   .footerCols { grid-template-columns: 1fr; }

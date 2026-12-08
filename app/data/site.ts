@@ -15,8 +15,8 @@ export const contact = {
 // Hero background. Drop a file in /public/media and set the path here.
 // Leave as null to show the branded navy placeholder.
 export const hero: { video: string | null; poster: string | null } = {
-  video: null, // e.g. '/media/showreel.mp4'
-  poster: null, // e.g. '/media/showreel-poster.jpg'
+  video: '/media/showreel.mp4',
+  poster: '/media/showreel-poster.jpg',
 }
 
 export type Service = {
@@ -96,12 +96,60 @@ export type Project = {
   year?: string
   // Path under /public, e.g. '/work/rolls-royce.jpg' or '/work/rolls-royce.mp4'
   media?: string
+  // Still frame shown while a video card loads
+  poster?: string
   href?: string
 }
 
 // Add finished work here. Empty slots below are shown as placeholders
 // until there are at least five real projects.
-export const projects: Project[] = []
+export const projects: Project[] = [
+  {
+    title: 'All Roads Lead Here',
+    client: 'Polestar',
+    category: 'Campaign film',
+    media: '/work/polestar-all-roads.mp4',
+    poster: '/work/polestar-all-roads-poster.jpg',
+  },
+  {
+    title: 'Aftermovie',
+    client: 'Darin',
+    category: 'Event film',
+    year: '2025',
+    media: '/work/darin-aftermovie.mp4',
+    poster: '/work/darin-aftermovie-poster.jpg',
+  },
+  {
+    title: 'Wall of Fame',
+    client: 'Polestar',
+    category: 'Event film',
+    media: '/work/polestar-wall-of-fame.jpg',
+  },
+  {
+    title: 'A Couple of Lies',
+    client: 'Netflix',
+    category: 'Interview series',
+    media: '/work/netflix-a-couple-of-lies.jpg',
+  },
+  {
+    title: 'Physical 100 Sweden',
+    client: 'Netflix',
+    category: 'Contestant intros',
+    media: '/work/netflix-physical-100.jpg',
+  },
+  {
+    title: 'Polestar × Gran Turismo',
+    client: 'Polestar',
+    category: 'Interview',
+    media: '/work/polestar-gran-turismo.jpg',
+  },
+  {
+    title: 'Studio session',
+    client: 'rgncy.club',
+    category: 'Photography',
+    media: '/work/rgncy-club-cycling.jpg',
+  },
+]
 
 export const placeholderCategories = [
   'Brand film',
