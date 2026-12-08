@@ -166,7 +166,7 @@ export default function Home() {
                   <div className={styles.workMedia}>
                     {p.media ? (
                       isVideo(p.media) ? (
-                        <video src={p.media} muted loop playsInline autoPlay />
+                        <video src={p.media} poster={p.poster} muted loop playsInline autoPlay preload="metadata" />
                       ) : (
                         <img src={p.media} alt={`${p.title} for ${p.client}`} loading="lazy" />
                       )
