@@ -7,6 +7,7 @@ import {
   included,
   process,
   projects,
+  reels,
   placeholderCategories,
 } from './data/site'
 import styles from './page.module.css'
@@ -206,6 +207,20 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className={styles.reels}>
+            <div className={styles.reelsHead}>
+              <h3>{reels.client}</h3>
+              <p>{reels.title}</p>
+            </div>
+            <div className={styles.reelsRow}>
+              {reels.items.map((r) => (
+                <figure key={r.media} className={styles.reel}>
+                  <video src={r.media} poster={r.poster} muted loop playsInline autoPlay preload="metadata" aria-label={r.title} />
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 

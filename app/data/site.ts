@@ -105,11 +105,11 @@ export type Project = {
 // until there are at least five real projects.
 export const projects: Project[] = [
   {
-    title: 'All Roads Lead Here',
-    client: 'Polestar',
-    category: 'Campaign film',
-    media: '/work/polestar-all-roads.mp4',
-    poster: '/work/polestar-all-roads-poster.jpg',
+    title: 'Cullinan & Ghost',
+    client: 'Rolls-Royce',
+    category: 'Photo & film',
+    media: '/work/rolls-royce.mp4',
+    poster: '/work/rolls-royce-poster.jpg',
   },
   {
     title: 'Aftermovie',
@@ -138,10 +138,24 @@ export const projects: Project[] = [
     media: '/work/netflix-physical-100.jpg',
   },
   {
+    title: 'All Roads Lead Here',
+    client: 'Polestar',
+    category: 'Campaign film',
+    media: '/work/polestar-all-roads.mp4',
+    poster: '/work/polestar-all-roads-poster.jpg',
+  },
+  {
     title: 'Polestar × Gran Turismo',
     client: 'Polestar',
     category: 'Interview',
     media: '/work/polestar-gran-turismo.jpg',
+  },
+  {
+    title: 'Brand film',
+    client: 'Calma Tapas Bar',
+    category: 'Restaurant',
+    media: '/work/calma.mp4',
+    poster: '/work/calma-poster.jpg',
   },
   {
     title: 'Studio session',
@@ -149,7 +163,27 @@ export const projects: Project[] = [
     category: 'Photography',
     media: '/work/rgncy-club-cycling.jpg',
   },
+  {
+    title: 'Sokoine Primary School',
+    client: 'Tanzania',
+    category: 'Documentary',
+    media: '/work/sokoine.jpg',
+  },
 ]
+
+// Vertical social reels, shown as a row under Selected work.
+export const reels = {
+  client: 'Rolls-Royce Motor Cars Berlin',
+  title: 'Reels for social',
+  items: [
+    { title: 'Ghost at the Reichstag', media: '/work/reels/ghost-reichstag.mp4', poster: '/work/reels/ghost-reichstag.jpg' },
+    { title: 'Phantom exterior', media: '/work/reels/phantom-exterior.mp4', poster: '/work/reels/phantom-exterior.jpg' },
+    { title: 'Ghost, cinematic driving', media: '/work/reels/ghost-driving.mp4', poster: '/work/reels/ghost-driving.jpg' },
+    { title: 'Cullinan, blue interior', media: '/work/reels/cullinan-blue-interior.mp4', poster: '/work/reels/cullinan-blue-interior.jpg' },
+    { title: 'Autumn elegance', media: '/work/reels/ghost-autumn-elegance.mp4', poster: '/work/reels/ghost-autumn-elegance.jpg' },
+    { title: 'Cullinan, autumn', media: '/work/reels/cullinan-autumn.mp4', poster: '/work/reels/cullinan-autumn.jpg' },
+  ],
+}
 
 export const placeholderCategories = [
   'Brand film',

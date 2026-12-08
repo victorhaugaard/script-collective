@@ -408,6 +408,48 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
 
 .workPlaceholder .workMeta h3 { color: var(--ink-muted); }
 
+/* Vertical reels row */
+.reels { margin-top: 56px; }
+.reelsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 2px 14px;
+}
+.reelsHead h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.reelsHead p { font-size: 0.85rem; color: var(--ink-muted); white-space: nowrap; }
+.reelsRow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.reel {
+  margin: 0;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--navy-900);
+}
+.reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 760px) {
+  .reelsRow {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 42%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 4px;
+  }
+  .reel { scroll-snap-align: start; }
+}
+
 /* ── Included ───────────────────────────────────────────── */
 .included {
   position: relative;
