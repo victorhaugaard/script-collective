@@ -69,7 +69,7 @@
 
 .cta {
   padding: 0.6rem 1.1rem;
-  border-radius: 0.5rem;
+  border-radius: 0;
   background: var(--ink-light);
   color: var(--navy-800);
   font-weight: 600;

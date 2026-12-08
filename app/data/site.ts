@@ -24,11 +24,14 @@ export type Service = {
   title: string
   summary: string
   points: string[]
+  // Background image for the service panel (any file in /public).
+  image: string
 }
 
 export const services: Service[] = [
   {
     id: 'brand-films',
+    image: '/work/darin-aftermovie-poster.jpg',
     title: 'Brand films',
     summary:
       'Short films that tell who you are and why it matters. From a 60–90 second brand film to a looping hero for your website.',
@@ -36,6 +39,7 @@ export const services: Service[] = [
   },
   {
     id: 'campaigns',
+    image: '/work/polestar-wall-of-fame.jpg',
     title: 'Campaigns',
     summary:
       'One creative idea, built as a system: a master film plus cut-downs for ads, LinkedIn, events and sales.',
@@ -43,6 +47,7 @@ export const services: Service[] = [
   },
   {
     id: 'photography',
+    image: '/work/rgncy-club-cycling.jpg',
     title: 'Photography',
     summary:
       'People, places and products. A production day gives you an image bank you can use everywhere for a long time.',
@@ -50,6 +55,7 @@ export const services: Service[] = [
   },
   {
     id: 'testimonials',
+    image: '/work/netflix-a-couple-of-lies.jpg',
     title: 'Testimonials & interviews',
     summary:
       'Real customers and colleagues, filmed and edited so they sound like themselves. Reusable templates for every market.',
@@ -57,6 +63,7 @@ export const services: Service[] = [
   },
   {
     id: 'graphics',
+    image: '/work/polestar-gran-turismo.jpg',
     title: 'Graphics & motion',
     summary:
       'Titles, lower thirds, logo animations and motion graphics that follow your brand book.',
@@ -64,6 +71,7 @@ export const services: Service[] = [
   },
   {
     id: 'web-content',
+    image: '/work/netflix-physical-100.jpg',
     title: 'Web content',
     summary:
       'Everything your website needs to feel alive: hero video, imagery and visual content, plus the software skills to put it in place.',

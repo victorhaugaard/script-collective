@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react'
 import Header from './components/Header'
 import ContactForm from './components/ContactForm'
+import Reveal from './components/Reveal'
 import {
   contact,
   hero,
@@ -33,6 +35,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <Reveal />
 
       <main id="top">
         {/* ── Hero ───────────────────────────────────────────── */}
@@ -104,11 +107,11 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.studioText}>
-            <h2 className={styles.display}>
+            <h2 className={styles.display} data-reveal>
               We are a<br />
               creative studio
             </h2>
-            <div className={styles.cols}>
+            <div className={styles.cols} data-reveal>
               <div>
                 <p className={styles.tag}>(001)</p>
                 <p>
@@ -130,25 +133,37 @@ export default function Home() {
 
         {/* ── Services ───────────────────────────────────────── */}
         <section id="services" className={styles.section}>
-          <div className={styles.sectionHead}>
+          <div className={styles.sectionHead} data-reveal>
             <h2 className={styles.display}>Services</h2>
             <p className={styles.sectionLead}>
               Pick one, or combine them. A single production day can give you a brand film, a hero loop for your
               website and an image bank.
             </p>
           </div>
-          <div className={styles.serviceGrid}>
+          <div className={styles.serviceStack}>
             {services.map((s, i) => (
-              <article key={s.id} id={s.id} className={styles.serviceCard}>
-                <h3>
-                  <span className={styles.serviceNum}>{pad(i + 1)}</span> {s.title}
-                </h3>
-                <p>{s.summary}</p>
-                <ul>
-                  {s.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+              <article
+                key={s.id}
+                id={s.id}
+                className={styles.servicePanel}
+                style={{ '--i': i } as CSSProperties}
+              >
+                <img className={styles.serviceImage} src={s.image} alt="" loading="lazy" />
+                <div className={styles.serviceShade} aria-hidden="true" />
+                <div className={styles.serviceBody}>
+                  <span className={styles.serviceNum}>
+                    {pad(i + 1)} / {pad(services.length)}
+                  </span>
+                  <h3 className={styles.serviceTitle}>{s.title}</h3>
+                  <div className={styles.serviceText}>
+                    <p>{s.summary}</p>
+                    <ul>
+                      {s.points.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -156,7 +171,7 @@ export default function Home() {
 
         {/* ── Selected work ──────────────────────────────────── */}
         <section id="work" className={`${styles.section} ${styles.work}`}>
-          <div className={styles.sectionHead}>
+          <div className={styles.sectionHead} data-reveal>
             <h2 className={styles.display}>Selected work</h2>
             <p className={styles.sectionLead}>A selection of films, photos and content we have made for companies.</p>
           </div>
@@ -231,7 +246,12 @@ export default function Home() {
             <h2 className={styles.display}>Always included</h2>
             <div className={styles.includedGrid}>
               {included.map((item, i) => (
-                <div key={item.title} className={styles.includedItem}>
+                <div
+                  key={item.title}
+                  className={styles.includedItem}
+                  data-reveal
+                  style={{ '--reveal-delay': `${i * 0.08}s` } as CSSProperties}
+                >
                   <p className={styles.tag}>({pad(i + 1, 3)})</p>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
@@ -243,7 +263,7 @@ export default function Home() {
 
         {/* ── Process ────────────────────────────────────────── */}
         <section className={styles.section}>
-          <div className={styles.sectionHead}>
+          <div className={styles.sectionHead} data-reveal>
             <h2 className={styles.display}>How we work</h2>
             <p className={styles.sectionLead}>
               Every quote is split into clear parts, each with a maximum price. We bill the time we actually spend,
@@ -252,7 +272,11 @@ export default function Home() {
           </div>
           <ol className={styles.steps}>
             {process.map((step, i) => (
-              <li key={step.title}>
+              <li
+                key={step.title}
+                data-reveal
+                style={{ '--reveal-delay': `${i * 0.08}s` } as CSSProperties}
+              >
                 <span className={styles.stepNum}>{pad(i + 1)}</span>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
@@ -331,7 +355,6 @@ export default function Home() {
 
       {/* ── Footer ───────────────────────────────────────────── */}
       <footer className={styles.footer}>
-        <img src="/brand/logo-2026-blue.png" alt="Script Collective, Creative Studio, Est. 2025" className={styles.footerLogo} />
         <div className={styles.footerCols}>
           <div>
             <p>{contact.company}</p>
@@ -348,8 +371,14 @@ export default function Home() {
             </a>
             <a href="/projects">Software projects</a>
           </div>
+          <p className={styles.copy}>© {new Date().getFullYear()} Script Collective AB</p>
         </div>
-        <p className={styles.copy}>© {new Date().getFullYear()} Script Collective AB</p>
+        <img
+          src="/brand/logo-2026-blue.png"
+          alt="Script Collective, Creative Studio, Est. 2025"
+          className={styles.footerLogo}
+          data-reveal
+        />
       </footer>
     </>
   )
