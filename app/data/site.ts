@@ -171,6 +171,20 @@ export const projects: Project[] = [
   },
 ]
 
+// Vertical social reels, shown as a row under Selected work.
+export const reels = {
+  client: 'Rolls-Royce Motor Cars Berlin',
+  title: 'Reels for social',
+  items: [
+    { title: 'Ghost at the Reichstag', media: '/work/reels/ghost-reichstag.mp4', poster: '/work/reels/ghost-reichstag.jpg' },
+    { title: 'Phantom exterior', media: '/work/reels/phantom-exterior.mp4', poster: '/work/reels/phantom-exterior.jpg' },
+    { title: 'Ghost, cinematic driving', media: '/work/reels/ghost-driving.mp4', poster: '/work/reels/ghost-driving.jpg' },
+    { title: 'Cullinan, blue interior', media: '/work/reels/cullinan-blue-interior.mp4', poster: '/work/reels/cullinan-blue-interior.jpg' },
+    { title: 'Autumn elegance', media: '/work/reels/ghost-autumn-elegance.mp4', poster: '/work/reels/ghost-autumn-elegance.jpg' },
+    { title: 'Cullinan, autumn', media: '/work/reels/cullinan-autumn.mp4', poster: '/work/reels/cullinan-autumn.jpg' },
+  ],
+}
+
 export const placeholderCategories = [
   'Brand film',
   'Photography',
