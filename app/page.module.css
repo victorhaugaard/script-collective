@@ -103,7 +103,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.85rem 1.5rem;
-  border-radius: 0.5rem;
+  border-radius: 0;
   font-weight: 600;
   transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
 }
@@ -263,7 +263,7 @@
 }
 
 .studioMedia {
-  border-radius: var(--radius);
+  border-radius: 0;
   overflow: hidden;
   min-height: 420px;
   box-shadow: var(--shadow);
@@ -285,70 +285,106 @@
   color: var(--ink-2);
 }
 
-/* ── Services ───────────────────────────────────────────── */
-.serviceGrid {
+/* ── Services ───────────────────────────────────────────
+   Full-bleed image panels that stack on top of each other as you
+   scroll: each one sticks under the header and the next slides over it. */
+.serviceStack {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 0;
 }
 
-.serviceCard {
-  background: var(--paper-raised);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: clamp(24px, 2.6vw, 36px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  scroll-margin-top: 96px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+.servicePanel {
+  --top: 96px;
+  position: sticky;
+  top: calc(var(--top) + var(--i) * 14px);
+  height: calc(100svh - var(--top) - 64px);
+  min-height: 460px;
+  max-height: 820px;
+  margin-bottom: 9vh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--on-navy);
+  background: var(--navy-900);
+  scroll-margin-top: 80px;
+  box-shadow: 0 -18px 40px rgba(6, 26, 61, 0.18);
 }
 
-.serviceCard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 36px rgba(15, 52, 115, 0.12);
+.servicePanel:last-child { margin-bottom: 0; }
+
+.serviceImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transform: scale(1.06);
+  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.serviceCard h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-transform: uppercase;
+.servicePanel:hover .serviceImage { transform: scale(1.02); }
+
+.serviceShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(6, 26, 61, 0.55) 0%, rgba(6, 26, 61, 0.1) 35%, rgba(6, 26, 61, 0.85) 100%),
+    linear-gradient(90deg, rgba(6, 26, 61, 0.55) 0%, transparent 60%);
+}
+
+.serviceBody {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 420px);
+  grid-template-rows: auto 1fr;
+  column-gap: 40px;
+  padding: clamp(22px, 3vw, 44px);
 }
 
 .serviceNum {
-  font-weight: 300;
-  letter-spacing: 0;
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--on-navy-2);
 }
 
-.brandName { text-transform: none; }
-
-.serviceCard > p {
-  color: var(--ink-muted);
-  font-size: 0.95rem;
+.serviceTitle {
+  align-self: end;
+  font-size: clamp(2.4rem, 7vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
 }
 
-.serviceCard ul {
+.serviceText {
+  align-self: end;
+  display: grid;
+  gap: 18px;
+  font-size: 0.98rem;
+  color: var(--on-navy-2);
+}
+
+.serviceText ul {
   list-style: none;
-  margin-top: auto;
-  padding-top: 12px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.serviceCard li {
+.serviceText li {
   font-size: 0.78rem;
   font-weight: 500;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--beige-200);
-  color: var(--ink-2);
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--on-navy-line);
+  background: rgba(6, 26, 61, 0.35);
+  backdrop-filter: blur(6px);
+  color: var(--on-navy);
 }
+
+.brandName { text-transform: none; }
 
 /* ── Work ───────────────────────────────────────────────── */
 .work { padding-top: 0; }
@@ -366,7 +402,7 @@
 
 .workMedia {
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
+  border-radius: 0;
   overflow: hidden;
   background: var(--navy-900);
 }
@@ -496,7 +532,7 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
   grid-template-columns: 1fr 1.2fr;
   gap: clamp(28px, 5vw, 80px);
   background: var(--beige-200);
-  border-radius: calc(var(--radius) * 1.5);
+  border-radius: 0;
   padding: clamp(28px, 5vw, 64px);
 }
 
@@ -515,7 +551,7 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
 
 .note {
   background: var(--paper-raised);
-  border-radius: 0.75rem;
+  border-radius: 0;
   padding: 18px 20px;
   font-size: 0.95rem;
   box-shadow: var(--shadow);
@@ -586,25 +622,20 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
 
 .contactList a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ── Footer ─────────────────────────────────────────────── */
+/* ── Footer ─────────────────────────────────────────────
+   Info row on top, then the wordmark edge to edge at the very bottom. */
 .footer {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(56px, 7vw, 96px) var(--gutter) 32px;
-}
-
-.footerLogo {
-  width: min(560px, 100%);
-  height: auto;
+  padding: clamp(48px, 6vw, 80px) 0 0;
+  overflow: hidden;
 }
 
 .footerCols {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 24px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr) auto;
   gap: 24px;
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line-strong);
   font-size: 0.9rem;
   color: var(--ink-2);
 }
@@ -613,14 +644,69 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
 .footerCols a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .copy {
-  margin-top: 40px;
   font-size: 0.8rem;
   color: var(--ink-muted);
+  align-self: end;
+}
+
+.footerLogo {
+  display: block;
+  width: calc(100% - 2 * clamp(8px, 1.2vw, 20px));
+  height: auto;
+  margin: clamp(24px, 4vw, 56px) auto clamp(8px, 1.2vw, 20px);
+}
+
+/* ── Work: titles appear on hover ───────────────────────── */
+.workCard { position: relative; overflow: hidden; }
+
+.workCard .workMeta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 48px clamp(16px, 2vw, 24px) clamp(14px, 1.8vw, 22px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--on-navy);
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 26, 61, 0.85) 100%);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.workCard .workMeta h3 {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.workCard .workMeta p {
+  color: var(--on-navy-2);
+  text-align: left;
+}
+
+.workPlaceholder .workMeta h3 { color: var(--on-navy-muted); }
+
+.workCard:hover .workMeta,
+.workCard:focus-visible .workMeta {
+  opacity: 1;
+  transform: none;
+}
+
+.workMedia img,
+.workMedia video { filter: saturate(0.9); }
+
+.workCard:hover .workMedia img,
+.workCard:hover .workMedia video { filter: saturate(1.05); }
+
+/* No hover on touch screens: keep titles visible */
+@media (hover: none) {
+  .workCard .workMeta { opacity: 1; transform: none; }
 }
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .serviceGrid { grid-template-columns: repeat(2, 1fr); }
   .includedGrid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .studio { grid-template-columns: 1fr; }
@@ -632,7 +718,9 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
   .sectionLead { justify-self: start; }
   .indexList { grid-template-columns: 1fr; }
   .cols { grid-template-columns: 1fr; }
-  .serviceGrid { grid-template-columns: 1fr; }
+  .serviceBody { grid-template-columns: 1fr; row-gap: 16px; grid-template-rows: auto 1fr auto; }
+  .servicePanel { --top: 80px; min-height: 520px; }
+  .footerCols { grid-template-columns: 1fr; }
   .workCard,
   .workCard:nth-child(5n + 1),
   .workCard:nth-child(5n + 2) { grid-column: 1 / -1; }
@@ -640,7 +728,6 @@ a.workCard:hover .workMedia video { transform: scale(1.03); }
   .workCard:nth-child(5n + 2) .workMedia { height: auto; aspect-ratio: 4 / 3; }
   .storysetCard { grid-template-columns: 1fr; }
   .contactInner { grid-template-columns: 1fr; }
-  .footerCols { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {

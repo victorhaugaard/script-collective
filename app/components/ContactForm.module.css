@@ -33,7 +33,7 @@
   color: var(--on-navy);
   background: var(--navy-800);
   border: 1px solid transparent;
-  border-radius: 0.5rem;
+  border-radius: 0;
   padding: 0.8rem 0.9rem;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -81,7 +81,7 @@
 .chip span {
   display: inline-block;
   padding: 0.45rem 0.9rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--on-navy-line);
   font-size: 0.875rem;
   color: var(--on-navy-2);
@@ -108,7 +108,7 @@
   font-size: 1rem;
   padding: 0.9rem 1.6rem;
   border: 0;
-  border-radius: 0.5rem;
+  border-radius: 0;
   background: var(--ink-light);
   color: var(--navy-800);
   cursor: pointer;
@@ -126,7 +126,7 @@
 
 .sent {
   padding: 32px;
-  border-radius: var(--radius);
+  border-radius: 0;
   background: var(--navy-800);
   color: var(--on-navy-2);
 }
