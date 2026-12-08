@@ -105,11 +105,11 @@ export type Project = {
 // until there are at least five real projects.
 export const projects: Project[] = [
   {
-    title: 'All Roads Lead Here',
-    client: 'Polestar',
-    category: 'Campaign film',
-    media: '/work/polestar-all-roads.mp4',
-    poster: '/work/polestar-all-roads-poster.jpg',
+    title: 'Cullinan & Ghost',
+    client: 'Rolls-Royce',
+    category: 'Photo & film',
+    media: '/work/rolls-royce.mp4',
+    poster: '/work/rolls-royce-poster.jpg',
   },
   {
     title: 'Aftermovie',
@@ -138,16 +138,36 @@ export const projects: Project[] = [
     media: '/work/netflix-physical-100.jpg',
   },
   {
+    title: 'All Roads Lead Here',
+    client: 'Polestar',
+    category: 'Campaign film',
+    media: '/work/polestar-all-roads.mp4',
+    poster: '/work/polestar-all-roads-poster.jpg',
+  },
+  {
     title: 'Polestar × Gran Turismo',
     client: 'Polestar',
     category: 'Interview',
     media: '/work/polestar-gran-turismo.jpg',
   },
   {
+    title: 'Brand film',
+    client: 'Calma Tapas Bar',
+    category: 'Restaurant',
+    media: '/work/calma.mp4',
+    poster: '/work/calma-poster.jpg',
+  },
+  {
     title: 'Studio session',
     client: 'rgncy.club',
     category: 'Photography',
     media: '/work/rgncy-club-cycling.jpg',
+  },
+  {
+    title: 'Sokoine Primary School',
+    client: 'Tanzania',
+    category: 'Documentary',
+    media: '/work/sokoine.jpg',
   },
 ]
 
